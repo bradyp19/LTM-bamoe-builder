@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -5,7 +6,9 @@ import pytest
 from ltm_reader import parse_docx
 from ltm_reader.structure import extract_sections, extract_tables
 
-REAL_D03 = Path("/Users/bpark/bamoe-appian/03_Workflow_and_Process_Models.docx")
+DOCS_DIR = Path(os.environ.get(
+    "LTM_DOCS_DIR", Path(__file__).resolve().parents[2] / "inputs" / "nssol"))
+REAL_D03 = DOCS_DIR / "03_Workflow_and_Process_Models.docx"
 
 
 @pytest.mark.skipif(not REAL_D03.exists(), reason="LTM originals not present")

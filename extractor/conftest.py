@@ -18,7 +18,7 @@ for _sub in ("reader", "generator", "extractor"):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-DOCS_DIR = Path(os.environ.get("LTM_DOCS_DIR", ROOT.parent))
+DOCS_DIR = Path(os.environ.get("LTM_DOCS_DIR", ROOT / "inputs" / "nssol"))
 SUPPLEMENTS = ROOT / "extractor" / "supplements"
 SPECS = ROOT / "generator" / "specs"
 

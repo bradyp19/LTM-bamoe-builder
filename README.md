@@ -41,10 +41,11 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q tools/tests
 ```
 
-Extractor integration tests use `LTM_DOCS_DIR` (default: the parent directory of
-this repository). Without the originals, those tests skip; synthetic tests
-still run. Some existing reader integration tests require the originals at
-`/Users/bpark/bamoe-appian`.
+Local files live inside the checkout and are ignored by git (see
+[inputs/README.md](inputs/README.md)): the LTM originals in `inputs/nssol/`,
+research notes in `inputs/research/` and generated runs in `runs/`. Reader and
+extractor integration tests read the originals from `inputs/nssol/` (override
+with `LTM_DOCS_DIR`). Without them, those tests skip; synthetic tests still run.
 
 ## Extract and generate
 
@@ -52,10 +53,11 @@ The processes of one application are generated into **one** BAMOE project:
 one BPMN per process, the union of the models (a class used by several
 processes must have the same fields and types in every spec), one test double
 per service class and one test class per process. The runner does every step,
-from the repository root, with the originals in `$LTM_DOCS_DIR`:
+from the repository root, with the originals in `inputs/nssol/` (`--docs`
+selects another folder):
 
 ```sh
-.venv/bin/python tools/run_ltm_demo.py --docs "$LTM_DOCS_DIR" --out "$(mktemp -d)/demo"
+.venv/bin/python tools/run_ltm_demo.py --out "runs/run-$(date +%Y%m%d-%H%M%S)"
 ```
 
 It extracts every supplement in `extractor/supplements/`, writes `specs/`,

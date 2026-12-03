@@ -7,7 +7,7 @@ Prerequisites: Java 21, Maven 3.9.11+ with the BAMOE 9.6 repository
 ## 1. NSSOL from its documents
 
 ```
-python3 tools/run_ltm_demo.py --docs <folder with 01_..07_*.docx> --out /tmp/nssol-run
+python3 tools/run_ltm_demo.py --out /tmp/nssol-run   # documents from inputs/nssol/
 ```
 
 Expect `NSSOL POC: 3 processes ...; build pass, 8 tests, 0 failed`. The manifest is at

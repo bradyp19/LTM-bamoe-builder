@@ -119,3 +119,7 @@ class TestManifest:
         assert m["sourcesUnchanged"] is False
         assert m["application"]["build"]["tests"] is None
         assert m["processes"][0]["tests"] == {"status": "not-run"}
+
+
+def test_docs_default_to_inputs_folder():
+    assert runner.DOCS == runner.ROOT / "inputs" / "nssol"

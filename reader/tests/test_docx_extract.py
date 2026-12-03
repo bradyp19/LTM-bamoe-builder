@@ -7,13 +7,16 @@ and the invariant that the source file is never modified.
 
 import hashlib
 import zipfile
+import os
 from pathlib import Path
 
 import pytest
 
 from ltm_reader import parse_docx
 
-REAL_D03 = Path("/Users/bpark/bamoe-appian/03_Workflow_and_Process_Models.docx")
+DOCS_DIR = Path(os.environ.get(
+    "LTM_DOCS_DIR", Path(__file__).resolve().parents[2] / "inputs" / "nssol"))
+REAL_D03 = DOCS_DIR / "03_Workflow_and_Process_Models.docx"
 
 DOC_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"

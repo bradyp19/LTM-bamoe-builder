@@ -1,6 +1,6 @@
 """Demo runner: LTM documents -> one BAMOE application project -> one Maven run.
 
-    python tools/run_ltm_demo.py --docs DIR --out DIR [--skip-maven] [--mvn mvn]
+    python tools/run_ltm_demo.py [--docs DIR] --out DIR [--skip-maven] [--mvn mvn]
 
 Every supplement in extractor/supplements/ is extracted against the documents,
 the specs are generated into one project (projects/<artifactId>/), Maven is run
@@ -33,6 +33,7 @@ from ltm_gen.project_emit import artifact_id  # noqa: E402
 MAVEN_ARGS = ["-Pdevelopment", "-Dquarkus.test.profile=dev", "clean", "package"]
 SKELETON = ROOT / "register-project"
 SUPPLEMENTS = ROOT / "extractor" / "supplements"
+DOCS = ROOT / "inputs" / "nssol"
 
 
 class UsageError(Exception):
@@ -41,7 +42,7 @@ class UsageError(Exception):
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="run_ltm_demo", description=__doc__.splitlines()[0])
-    parser.add_argument("--docs", required=True, type=Path, help="folder holding the NN_*.docx originals")
+    parser.add_argument("--docs", type=Path, default=DOCS, help="folder holding the NN_*.docx originals")
     parser.add_argument("--out", required=True, type=Path, help="new or empty output folder")
     parser.add_argument("--supplements", type=Path, default=SUPPLEMENTS,
                         help="folder of analyst supplements, one per process")

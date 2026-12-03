@@ -8,3 +8,6 @@ target/
 .bob/
 accelerator-smoke/
 **/iso-swid/*.ums.data.json
+inputs/*
+!inputs/README.md
+runs/
