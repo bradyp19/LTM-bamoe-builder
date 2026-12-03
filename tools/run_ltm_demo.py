@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -42,7 +43,8 @@ class UsageError(Exception):
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="run_ltm_demo", description=__doc__.splitlines()[0])
-    parser.add_argument("--docs", type=Path, default=DOCS, help="folder holding the NN_*.docx originals")
+    parser.add_argument("--docs", type=Path, default=Path(os.environ.get("LTM_DOCS_DIR", DOCS)),
+                        help="folder holding the NN_*.docx originals (default: $LTM_DOCS_DIR or inputs/nssol)")
     parser.add_argument("--out", required=True, type=Path, help="new or empty output folder")
     parser.add_argument("--supplements", type=Path, default=SUPPLEMENTS,
                         help="folder of analyst supplements, one per process")

@@ -121,5 +121,13 @@ class TestManifest:
         assert m["processes"][0]["tests"] == {"status": "not-run"}
 
 
-def test_docs_default_to_inputs_folder():
+def test_docs_default_to_inputs_folder(monkeypatch, docs, tmp_path):
     assert runner.DOCS == runner.ROOT / "inputs" / "nssol"
+    monkeypatch.delenv("LTM_DOCS_DIR", raising=False)
+    monkeypatch.setattr(runner, "DOCS", docs)
+    assert runner.parse_args(["--out", str(tmp_path / "o"), "--skip-maven"]).docs == docs
+
+
+def test_docs_default_honours_ltm_docs_dir(monkeypatch, docs, tmp_path):
+    monkeypatch.setenv("LTM_DOCS_DIR", str(docs))
+    assert runner.parse_args(["--out", str(tmp_path / "o"), "--skip-maven"]).docs == docs
