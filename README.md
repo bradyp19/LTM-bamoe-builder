@@ -20,7 +20,6 @@ The original LTM documents are not distributed in this repository.
 - `generator/` — spec JSON → BPMN, Java models, service test doubles and
   multi-step process tests; `generator/specs/` holds the examples.
 - `register-project/` — hand-built BAMOE reference and build skeleton.
-- `register-project-generated/` — checked-in generated Register Project example.
 - `docs/allocations-decisions.md` — open business decisions, not approvals.
 
 Three examples are included: Register Project, Allocations and Update Language
