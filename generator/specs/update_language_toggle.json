@@ -1,4 +1,8 @@
 {
+  "application": {
+    "name": "NSSOL POC",
+    "evidence": "D01 ¶8"
+  },
   "process": {
     "id": "updateLanguageToggle",
     "name": "NSSOL Update Language Toggle",
