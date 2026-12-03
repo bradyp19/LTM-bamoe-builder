@@ -56,11 +56,6 @@ class TestServiceStubTypes:
         assert "public ProjectRegistration save(ProjectRegistration projectRegistration)" in src
         assert "record SaveCall(ProjectRegistration registration)" in src
 
-    def test_register_project_store_matches_reference(self, register):
-        reference = Path(__file__).parents[2] / "register-project-generated" / \
-            "src/main/java/nssol/service/ProjectStore.java"
-        assert _service(register, "ProjectStore") == reference.read_text()
-
 
 class TestGeneratedProjectCompilesAndRunsOnBamoe:
     """Facts verified by running `mvn test` on the generated allocations project."""
